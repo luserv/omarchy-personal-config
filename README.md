@@ -43,7 +43,12 @@ Para ver los módulos disponibles:
 
 ## Módulo: Network — Hotspot Compartido
 
-El script `modules/network/hotspot.sh` crea un AP virtual que comparte la conexión WiFi.
+El script detecta automáticamente cómo compartir Internet:
+
+| WAN | Modo AP | Canales |
+|-----|---------|---------|
+| Ethernet | `wlan0` directo | Cualquiera (default canal 6) |
+| WiFi cliente | `wlan0_ap` virtual | Mismo canal que el cliente (no DFS) |
 
 ```bash
 sudo hotspot-shared start    # encender
@@ -51,9 +56,6 @@ sudo hotspot-shared stop     # apagar
 sudo hotspot-shared status   # estado
 ```
 
-**Limitación**: No funciona en canales 5GHz DFS (52-144). Soluciones:
-- Conectarse a 2.4GHz
-- Usar ethernet como WAN
-- Usar segundo adaptador WiFi USB
+Atajo: `SUPER + SHIFT + I` (toggle con notificación).
 
 Ver `modules/network/README.md` para más detalles.

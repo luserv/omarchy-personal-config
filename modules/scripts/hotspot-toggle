@@ -1,14 +1,12 @@
 #!/bin/bash
 # Toggle hotspot on/off (para atajo de teclado)
 
-IFACE="wlan0_ap"
-
-if iw dev "$IFACE" info 2>/dev/null | grep -q "type AP"; then
-    notify-send "Hotspot" "Apagando hotspot..."
+if iw dev wlan0 info 2>/dev/null | grep -q "type AP" || iw dev wlan0_ap info 2>/dev/null | grep -q "type AP"; then
+    notify-send "Hotspot" "Apagando..."
     pkexec /usr/local/bin/hotspot-shared stop
     notify-send "Hotspot" "Apagado"
 else
-    notify-send "Hotspot" "Iniciando hotspot (canal actual)..."
+    notify-send "Hotspot" "Iniciando..."
     OUTPUT=$(pkexec /usr/local/bin/hotspot-shared start 2>&1)
     if echo "$OUTPUT" | grep -q "ACTIVO"; then
         notify-send "Hotspot" "Activado: MiHotspot (192.168.12.1)"
