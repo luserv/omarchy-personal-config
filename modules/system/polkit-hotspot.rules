@@ -1,0 +1,8 @@
+# Allow hotspot toggle without password prompt (for keybinding)
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.policykit.pkexec.run" &&
+        subject.user == "kv" &&
+        action.lookup("program") == "/usr/local/bin/hotspot-shared") {
+        return polkit.Result.YES;
+    }
+});
