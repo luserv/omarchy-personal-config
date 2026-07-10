@@ -1,0 +1,10 @@
+[Unit]
+Description=Allow Tailscale traffic to Docker
+After=docker.service
+BindsTo=docker.service
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/iptables -I DOCKER-USER -i tailscale0 -j ACCEPT
+RemainAfterExit=yes
+[Install]
+WantedBy=multi-user.target

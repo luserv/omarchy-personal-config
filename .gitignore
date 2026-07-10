@@ -1,0 +1,15 @@
+# Secrets / templates (no subir credenciales reales)
+modules/network/hostapd.conf
+modules/network/nftables.conf
+
+# Editor swap
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+modules/ai-tools/claude
+*.AppImage

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Filen
+Exec=/home/kv/Applications/Filen_linux_x86_64.AppImage --no-sandbox --hidden
+Hidden=false
+NoDisplay=false
+X-GNOME-Autostart-enabled=true

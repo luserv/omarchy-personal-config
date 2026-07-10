@@ -1,0 +1,27 @@
+services:
+  windows:
+    image: dockurr/windows
+    container_name: omarchy-windows
+    environment:
+      VERSION: "11"
+      RAM_SIZE: "10G"
+      CPU_CORES: "4"
+      DISK_SIZE: "128G"
+      USERNAME: "kv"
+      PASSWORD: "kvj123"
+      TZ: "America/Guayaquil"
+      ARGUMENTS: "-rtc base=localtime,clock=host,driftfix=slew -vga virtio"
+    devices:
+      - /dev/kvm
+      - /dev/net/tun
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - 127.0.0.1:8006:8006
+      - 127.0.0.1:3389:3389/tcp
+      - 127.0.0.1:3389:3389/udp
+    volumes:
+      - ${HOME}/.windows:/storage
+      - ${HOME}/Windows:/shared
+    restart: unless-stopped
+    stop_grace_period: 2m
